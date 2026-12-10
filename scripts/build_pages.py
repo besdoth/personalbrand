@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the static SEO pages, sitemap.xml, robots.txt and llms.txt.
+"""Builds every page of the site, plus sitemap.xml, robots.txt and llms.txt.
 
-The home page is a JavaScript bundle on one URL, so search engines see a
-single page. These are plain HTML pages, one per search worth winning, plus
-one per case study. Edit the content below, then run:
+Plain HTML: the home page, the short pages it links to (what I automate, how it
+works, about, contact), one landing page per search worth winning and one page
+per case study. Edit the content below, then run:
 
     python3 scripts/build_pages.py
 
@@ -95,27 +95,31 @@ CASES = [
     {
         "slug": "abode-email-support", "title": "Abode Email Support", "category": "Customer service · email",
         "place": "Leeds", "image": "abode.jpg", "w": 1800, "h": 932,
-        "alt": "The n8n workflow behind Abode's AI support inbox",
+        "alt": "The n8n workflow behind Abode's AI support inbox, shown in its Gmail version",
+        "caption": "The workflow, shown in its Gmail version. Abode's runs on Outlook: the inbox step is swapped for whatever a business already uses.",
         "meta_title": "Abode: AI Customer Email Support Automation | Bes",
-        "short": "An AI inbox that sorts, answers and refunds customer emails — with a yes/no from the owner on Telegram.",
-        "summary": "An AI support inbox for Abode in Leeds: every customer email is read, sorted and answered "
-                   "automatically, and refunds wait for a yes on Telegram before they go out.",
-        "role": "Automation design, build", "stack": "n8n, Gmail, OpenAI agents, payments API, Telegram",
+        "short": "An AI inbox on their existing Outlook that sorts, answers and refunds customer emails, with a yes/no from the owner on Telegram.",
+        "summary": "An AI support inbox for Abode in Leeds, built on the Outlook they already used: every customer "
+                   "email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.",
+        "role": "Automation design, build", "stack": "n8n, Outlook, OpenAI agents, payments API, Telegram",
         "live": None,
         "problem": "Every customer email landed in one inbox and was answered by hand — general questions, "
                    "account and payment queries, and refund requests all in the same queue. Busy days meant "
                    "slow replies, and every refund meant checking the payment by hand first.",
         "steps": [
-            "A Gmail trigger picks up each new email with its full thread, and an AI classifier sorts it: "
+            "An Outlook trigger picks up each new email with its full conversation, and an AI classifier sorts it: "
             "general support, an account or payment question, or a refund.",
             "Each type goes to its own AI agent. General questions are answered straight away; account "
             "questions look up the customer and their payments before replying.",
             "Refund requests go to the owner on Telegram first. Approved refunds are processed and confirmed "
-            "by email; declined ones get a polite reply. Every reply is sent from Gmail, marked read and "
+            "by email; declined ones get a polite reply. Every reply is sent from Outlook, marked read and "
             "logged to Telegram.",
         ],
-        "impact": "The inbox now runs itself: routine emails are answered without anyone opening Gmail, and "
+        "impact": "The inbox now runs itself: routine emails are answered without anyone opening Outlook, and "
                   "the owner only steps in to approve a refund from their phone.",
+        "fit": "Abode already ran on Outlook, so the system was built around it. Nobody switched email, "
+               "learned new software or moved their data. The same build connects to Gmail, Microsoft 365 or Google "
+               "Workspace, Excel or Google Sheets, WhatsApp or Telegram: whatever is already in the business.",
     },
     {
         "slug": "blood-testing-panel", "title": "Blood Testing Panel", "category": "Health · data &amp; reporting",
@@ -191,7 +195,7 @@ LANDINGS = [
         "why": ("Why a small, hands-on agency",
                 "<p>You deal with the person who builds it. No account managers and no handovers — I design the "
                 "automation, build it and look after it.</p><p>Everything is built around tools you already use "
-                "— Gmail, Google Sheets, your website, Telegram — in n8n, so your workflows stay visible and "
+                "— Outlook or Gmail, Excel or Google Sheets, your website, WhatsApp or Telegram — in n8n, so your workflows stay visible and "
                 "you're not locked into a platform you can't see inside.</p>"),
         "faq": [
             ("How much does AI automation cost?", "It depends on what's involved, so every project gets a fixed "
@@ -266,7 +270,7 @@ LANDINGS = [
               ("Can be self-hosted", "Your workflows and data can stay on infrastructure you control."),
               ("Visible, not a black box", "Every workflow is a diagram you can open and follow step by step.")]),
             ("What I build with n8n",
-             "<ul class=\"ticks\"><li>AI support inboxes: Gmail trigger → AI classifier → agents that reply → "
+             "<ul class=\"ticks\"><li>AI support inboxes: Outlook or Gmail trigger → AI classifier → agents that reply → "
              "Telegram approvals.</li><li>Order pipelines: webhooks from your site and DMs → one queue → Google Sheets.</li>"
              "<li>Lead and enquiry routing, with instant alerts to your phone.</li>"
              "<li>Scheduled reports and dashboards fed from your own tools.</li>"
@@ -319,8 +323,12 @@ LANDINGS = [
     },
 ]
 
-PAGES_NAV = [("/work/", "Work"), ("/ai-automation-agency/", "AI automation"), ("/n8n-automation/", "n8n"),
-             ("/leeds/", "Leeds")]
+PAGES_NAV = [("/what-i-automate/", "What I automate"), ("/work/", "Work"), ("/how-it-works/", "How it works"),
+             ("/about/", "About")]
+FOOTER_NAV = [("/", "Home"), ("/what-i-automate/", "What I automate"), ("/work/", "Case studies"),
+              ("/how-it-works/", "How it works"), ("/about/", "About"), ("/contact/", "Contact"),
+              ("/ai-automation-agency/", "AI automation"), ("/business-automation/", "Business automation"),
+              ("/n8n-automation/", "n8n"), ("/leeds/", "Leeds")]
 
 # ------------------------------------------------------------------- template
 
@@ -408,6 +416,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer a{text-decoration:none}
 @media (max-width:760px){.feature,.book-wrap{grid-template-columns:1fr}.brand span{display:none}section{padding-top:56px}}
+/* bold pages: home, what I automate, how it works, about, contact */
+:root{--hot:#d8452a}
+body{overflow-x:clip}
+.hero{padding:clamp(48px,8vw,96px) 0 0}
+.big{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(46px,9vw,118px);line-height:.94;letter-spacing:-.045em;margin:18px 0 0;max-width:none}
+.big2{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5.6vw,68px);line-height:.98;letter-spacing:-.04em;max-width:18ch}
+.big em,.big2 em{font-family:Serif,Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--hot)}
+.hl{background:var(--hot);color:#fff;padding:0 .14em .04em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{font-size:clamp(19px,2.3vw,24px);line-height:1.45;max-width:38ch;margin:28px 0 0;color:rgba(22,23,15,.8)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+.btn{display:inline-flex;gap:14px;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;font:700 18px/1 Archivo,sans-serif;padding:20px 26px;border-radius:12px}
+.btn:hover{background:var(--hot)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.facts span{font-family:Mono,monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:rgba(22,23,15,.72)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:210px;padding:24px;background:var(--card);border-radius:18px;text-decoration:none;border:2px solid transparent}
+.tile:hover{border-color:var(--ink)}
+.tile b{font:800 clamp(25px,2.6vw,31px)/1.06 Archivo,sans-serif;letter-spacing:-.03em}
+.tile span{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--hot)}
+.more{margin-top:22px;font-weight:700}
+.more a{color:var(--hot)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px;margin-top:34px}
+.three div{border-top:3px solid var(--ink);padding-top:18px}
+.three i{display:block;font:800 64px/1 Archivo,sans-serif;font-style:normal;color:var(--hot);letter-spacing:-.04em}
+.three b{display:block;font:800 26px/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin-top:12px}
+.three p{margin:8px 0 0;color:rgba(22,23,15,.7)}
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(24px,calc(50vw - 516px));padding-right:max(24px,calc(50vw - 516px))}
+.dark{background:var(--ink);color:var(--paper);margin-top:96px;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+.dark .big2{color:var(--paper)}
+main:has(>.dark:last-child)+footer{margin-top:0}
+.closer{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.closer p{color:rgba(244,242,234,.75);font-size:19px;max-width:34ch;margin:22px 0 0}
+.dark form{background:rgba(244,242,234,.06);border:1px solid rgba(244,242,234,.18);border-radius:18px}
+.rows{margin-top:30px;border-top:3px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.prow h3{font:800 clamp(26px,3vw,34px)/1.05 Archivo,sans-serif;letter-spacing:-.03em}
+.prow small{display:block;font-family:Mono,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.prow p{margin:0;color:rgba(22,23,15,.78)}
+.prow .now{color:var(--ink);font-weight:600}
+.prow a{color:var(--hot);font-weight:700;text-decoration:none;display:inline-block;margin-top:10px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.types div{background:var(--card);border-radius:18px;padding:22px}
+.types b{font:800 22px/1.15 Archivo,sans-serif;letter-spacing:-.02em}
+.types p{margin:8px 0 0;font-size:15.5px;color:rgba(22,23,15,.7)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tools span{font:700 clamp(17px,2vw,21px)/1 Archivo,sans-serif;letter-spacing:-.01em;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:99px}
+.tools span:last-child{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:34px}
+.me img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
+.me p{font-size:20px;line-height:1.55;margin:0 0 16px;color:rgba(22,23,15,.82)}
+@media (max-width:900px){.tiles,.types{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:1fr 1fr}.prow h3{grid-column:1/-1}}
+@media (max-width:640px){.tiles,.types,.three,.closer,.me,.prow{grid-template-columns:1fr}.tile{min-height:0}}
 """
 
 GOOGLE_TAG = (
@@ -442,11 +502,9 @@ def page(path, title, description, body, graph, current=None, image="/assets/og.
     url = f"{ORIGIN}{path}"
     nav = "".join(
         f'<a href="{p}"' + (' aria-current="page"' if p == current else "") + f">{n}</a>" for p, n in PAGES_NAV)
-    footer_links = "".join(f'<a href="{p}">{n}</a>' for p, n in
-                           [("/", "Home"), ("/work/", "Case studies"), ("/ai-automation-agency/", "AI automation"),
-                            ("/business-automation/", "Business automation"), ("/n8n-automation/", "n8n"),
-                            ("/leeds/", "Leeds")]) + mail_link()
+    footer_links = "".join(f'<a href="{p}">{n}</a>' for p, n in FOOTER_NAV) + mail_link()
     t, d = text(title), text(description)
+    book_cur = ' aria-current="page"' if current == "/contact/" else ""
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -472,7 +530,7 @@ def page(path, title, description, body, graph, current=None, image="/assets/og.
 <body>
 <header><div class="wrap">
 <a class="brand" href="/">Bes<span>automation for small businesses</span></a>
-<nav class="nav">{nav}<a class="book" href="#book">Book a call</a></nav>
+<nav class="nav">{nav}<a class="book" href="/contact/"{book_cur}>Book a call</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -598,16 +656,19 @@ def case_page(c, nxt):
     live = (f'<div><b>Live</b><a href="{c["live"]}" rel="noopener">{c["live"].split("//")[1].strip("/")} ↗</a></div>'
             if c["live"] else "<div><b>Live</b>Private</div>")
     steps = "".join(f"<li><span>{s}</span></li>" for s in c["steps"])
+    fit = (f'<section><div class="label"><span>Built on what they already used</span><span></span></div>'
+           f'<div class="prose"><p>{c["fit"]}</p></div></section>' if c.get("fit") else "")
     body = f"""{crumbs(trail)}
 <p class="eyebrow">Case study · {c["category"]}{" · " + c["place"] if c["place"] else ""}</p>
 <h1>{c["title"]}</h1>
 <p class="lede">{c["summary"]}</p>
 <div class="meta"><div><b>Role</b>{c["role"]}</div><div><b>Stack</b>{c["stack"]}</div><div><b>Status</b>Running</div>{live}</div>
 <figure class="figure"><div class="shot"><img src="/assets/screenshots/{c["image"]}" alt="{escape(c["alt"])}" width="{c["w"]}" height="{c["h"]}"></div>
-<figcaption>{escape(c["alt"])}</figcaption></figure>
+<figcaption>{escape(c.get("caption", c["alt"]))}</figcaption></figure>
 <section><div class="label"><span>01 — The problem</span><span></span></div><div class="prose"><p>{c["problem"]}</p></div></section>
 <section><div class="label"><span>02 — The system</span><span></span></div><ol class="steps">{steps}</ol></section>
 <section><div class="label"><span>03 — The impact</span><span></span></div><p class="impact">{c["impact"]}</p></section>
+{fit}
 <section><div class="label"><span>Next case study</span><span></span></div>
 <p><a class="cta" href="/work/{nxt["slug"]}/">{nxt["title"]} →</a></p>
 <div class="related"><a class="cta alt" href="/business-automation/">Business automation →</a><a class="cta alt" href="/ai-automation-agency/">AI automation →</a><a class="cta alt" href="/n8n-automation/">n8n automation →</a></div></section>
@@ -636,6 +697,189 @@ def work_index():
                 "inbox, a blood-test dashboard and a trading signals tool.", body, graph, current="/work/")
 
 
+# ------------------------------------------------------------ the bold pages
+
+PROCESSES = [
+    {"id": "emails", "job": "Answering the same emails", "after": "Sorted and answered for you",
+     "slow": "Every email read and answered by hand. Busy days mean slow replies.",
+     "auto": "Each email is read, sorted and answered from your own policies. Anything involving money or "
+             "judgement waits for your yes.", "case": "abode-email-support"},
+    {"id": "orders", "job": "Orders and bookings", "after": "One queue, confirmed automatically",
+     "slow": "Orders arrive by website, DMs and phone, and get pieced together on a busy night.",
+     "auto": "Every channel lands in one live queue, and customers get confirmations on their own.",
+     "case": "birria-birria"},
+    {"id": "chasing", "job": "Chasing payments and replies", "after": "Reminders go out on their own",
+     "slow": "Remembering who hasn't paid or replied, and chasing them one by one.",
+     "auto": "Reminders and follow-ups go out on schedule, in your tone, and stop the moment they reply.",
+     "case": None},
+    {"id": "data", "job": "Copying data between apps", "after": "Type it once, it's everywhere",
+     "slow": "The same details typed into a spreadsheet, a CRM and an invoice.",
+     "auto": "Enter it once and your tools stay in sync.", "case": None},
+    {"id": "reports", "job": "End-of-week reports", "after": "Live numbers, any time",
+     "slow": "Rebuilding the same spreadsheet every Friday.",
+     "auto": "A live dashboard fed straight from the tools you already use.", "case": "blood-testing-panel"},
+    {"id": "after-hours", "job": "Messages after hours", "after": "Handled at 3am, urgent ones to your phone",
+     "slow": "Messages wait until morning, even the urgent ones.",
+     "auto": "Routine questions answered at any hour. Anything urgent goes straight to your phone.",
+     "case": None},
+]
+
+BUSINESS_TYPES = [
+    ("Restaurants and takeaways", "Orders from every channel, bookings, review requests."),
+    ("Letting and estate agents", "Tenant emails, maintenance jobs, viewings, landlord updates."),
+    ("Nurseries and childcare", "Parent emails, absences, enquiries and the waiting list."),
+    ("Salons and clinics", "Bookings, reminders, no-shows and rebooking."),
+    ("Trades", "Quotes, job scheduling, invoices and chasing payment."),
+    ("Online shops", "Order updates, returns, stock alerts and customer questions."),
+]
+
+TOOLS = ["Outlook", "Gmail", "Microsoft 365", "Google Workspace", "Excel", "Google Sheets", "WhatsApp", "Telegram",
+         "Your website", "Card payments", "Booking systems", "Most tools with an API"]
+
+THREE = [("Free 15-min call", "Tell me what's slowing you down."),
+         ("Fixed price", "A clear plan and price, agreed before any work starts."),
+         ("Built and running", "Set up on your tools, then looked after as you grow.")]
+
+
+def closer(heading="What's eating <em>your week?</em>", line="One line is enough. I'll reply within two "
+           "working days to set up a free 15-minute call."):
+    email = f"<p>Or email {mail_link()}</p>" if EMAIL else ""
+    return f"""<section class="bleed dark" id="book"><div class="closer">
+<div><h2 class="big2">{heading}</h2><p>{line}</p>{email}</div>
+<form data-enquiry>
+<div class="t">Book a free 15-minute call</div>
+<div class="s">Tell me a little and I'll reply with times</div>
+<label>Your name<input name="name" type="text" autocomplete="name"></label>
+<label>Business<input name="business" type="text" autocomplete="organization"></label>
+<label>Email or phone *<input name="contact" type="text" required autocomplete="email"></label>
+<label>What's taking too long? *<textarea name="message" rows="3" required></textarea></label>
+<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send <span>→</span></button>
+<p data-enquiry-status></p>
+</form></div></section>"""
+
+
+def three_block(heading="Three steps. <em>No jargon.</em>", link=True):
+    items = "".join(f"<div><i>{i}</i><b>{h}</b><p>{p}</p></div>" for i, (h, p) in enumerate(THREE, 1))
+    more = '<p class="more"><a href="/how-it-works/">How it works →</a></p>' if link else ""
+    return f'<section><h2 class="big2">{heading}</h2><div class="three">{items}</div>{more}</section>'
+
+
+def home():
+    tiles = "".join(f'<a class="tile" href="/what-i-automate/#{p["id"]}"><b>{p["job"]}</b>'
+                    f'<span>{p["after"]}<em>→</em></span></a>' for p in PROCESSES)
+    body = f"""<div class="hero">
+<p class="eyebrow">Automation for small businesses · UK</p>
+<h1 class="big">Scale the business.<br><span class="hl">Let tech run the operations.</span></h1>
+<p class="sub">Emails, bookings, orders, invoices, reports. I automate the slow jobs so you can grow without hiring.</p>
+<div class="btns"><a class="btn" href="/contact/">Book a free 15-min call <span>→</span></a><a class="cta" href="#proof">See it running ↓</a></div>
+<div class="facts"><span>{len(CASES)} systems running for clients</span><span>Price agreed upfront</span><span>Built on your tools</span><span>Leeds · UK-wide</span></div>
+</div>
+<section><h2 class="big2">What's taking <em>too long?</em></h2><div class="tiles">{tiles}</div>
+<p class="more">Something else? <a href="/contact/">Tell me about it →</a></p></section>
+<section><h2 class="big2">Works with what you <em>already use.</em></h2>
+<p class="sub">No switching, no new software to learn. I connect to the tools already in your business.</p>
+<div class="tools">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></section>
+<section id="proof"><h2 class="big2">Already running for <em>real businesses.</em></h2>
+{case_cards(["birria-birria", "abode-email-support", "blood-testing-panel"])}
+<p class="more"><a href="/work/">All case studies →</a></p></section>
+{three_block()}
+{closer()}"""
+    graph = [{"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/", "name": "Bes",
+              "publisher": {"@id": f"{ORIGIN}/#business"}}]
+    return page("/", "Bes | Automation for Small Businesses in the UK",
+                "Scale the business and let tech run the operations. Emails, bookings, orders, invoices and reports "
+                "automated for UK small businesses. Book a free 15-minute call.", body, graph, current="/")
+
+
+def automate_page():
+    trail = [("/", "Home"), ("/what-i-automate/", "What I automate")]
+    rows = []
+    for p in PROCESSES:
+        ex = (f'<a href="/work/{p["case"]}/">See it running: {CASE[p["case"]]["title"]} →</a>' if p["case"] else "")
+        rows.append(f'<div class="prow" id="{p["id"]}"><h3>{p["job"]}</h3>'
+                    f'<div><small>The slow way</small><p>{p["slow"]}</p></div>'
+                    f'<div><small>Automated</small><p class="now">{p["auto"]}</p>{ex}</div></div>')
+    types = "".join(f"<div><b>{h}</b><p>{t}</p></div>" for h, t in BUSINESS_TYPES)
+    body = f"""{crumbs(trail)}<div class="hero" style="padding-top:28px">
+<h1 class="big">If it's repetitive,<br><span class="hl">it can run itself.</span></h1>
+<p class="sub">The jobs I take off small businesses most often, built on the tools you already use.</p></div>
+<section><div class="rows">{"".join(rows)}</div></section>
+<section><h2 class="big2">Who it's <em>for.</em></h2><div class="types">{types}</div>
+<p class="more">Don't see yours? <a href="/contact/">Tell me what takes too long →</a></p></section>
+{closer()}"""
+    graph = [{"@type": "Service", "@id": f"{ORIGIN}/what-i-automate/#service", "name": "Small business automation",
+              "serviceType": "Business process automation", "provider": {"@id": f"{ORIGIN}/#business"},
+              "areaServed": BUSINESS["areaServed"], "url": f"{ORIGIN}/what-i-automate/"}, breadcrumbs(trail)]
+    return page("/what-i-automate/", "What I Automate for Small Businesses | Bes",
+                "Customer emails, orders and bookings, chasing payments, data entry, reports and after-hours "
+                "messages: the slow jobs I automate for UK small businesses.", body, graph, current="/what-i-automate/")
+
+
+HOW_FAQ = [
+    ("How much does it cost?", "Every project gets a fixed price after the free call. You agree it before any work starts."),
+    ("How long does it take?", "It depends on the job. You'll get a plan with timings before anything is built."),
+    ("Do I need to be technical?", "No. You tell me how things work today; I handle the rest and show you how it runs."),
+    ("What tools does it work with?", "Most things with an inbox or an API: Gmail and Outlook, Google Sheets, website "
+     "forms, payment providers, WhatsApp and Telegram alerts, and more. I build in n8n, which connects to hundreds of apps."),
+    ("Do you only work in Leeds?", "No. I'm based in Leeds and work with businesses across the UK, remotely."),
+]
+
+
+def how_page():
+    trail = [("/", "Home"), ("/how-it-works/", "How it works")]
+    control = "".join(f"<li>{x}</li>" for x in [
+        "Anything involving money or a judgement call waits for your yes, on your phone.",
+        "Every automation is a workflow you can open and follow, not a black box.",
+        "It only sees what you connect it to, and you can switch it off any time.",
+        "After launch I keep an eye on it and adjust it as you grow."])
+    body = f"""{crumbs(trail)}<div class="hero" style="padding-top:28px">
+<h1 class="big">Three steps.<br><span class="hl">No jargon.</span></h1>
+<p class="sub">From a 15-minute call to a system running in your business.</p></div>
+{three_block(heading="Here's the <em>whole process.</em>", link=False)}
+<section><h2 class="big2">You stay <em>in control.</em></h2><ul class="ticks">{control}</ul></section>
+{faq_block(HOW_FAQ)}
+{closer()}"""
+    return page("/how-it-works/", "How It Works | Bes, Automation for Small Businesses",
+                "A free 15-minute call, a fixed price agreed upfront, then your automation built on your own tools "
+                "and looked after as you grow.", body, [faq_ld(HOW_FAQ), breadcrumbs(trail)], current="/how-it-works/")
+
+
+def about_page():
+    trail = [("/", "Home"), ("/about/", "About")]
+    body = f"""{crumbs(trail)}<div class="hero" style="padding-top:28px">
+<h1 class="big">I'm Bes.<br><span class="hl">I build the systems.</span></h1></div>
+<div class="me"><img src="/assets/screenshots/portrait.jpg" alt="Besfort Hyseni" width="900" height="900">
+<div><p>I find the repetitive work in a business and replace it with systems that run themselves. Then I put a clean screen on the front, so you can see it working.</p>
+<p>One person, from the first call to the thing running in your business. No account managers, no hand-offs.</p>
+<p>Based in Leeds, working with small businesses across the UK.</p></div></div>
+<section><h2 class="big2">What I <em>work with.</em></h2>{cards([
+        ("Automation", "n8n workflows and AI agents that read, sort, reply and route."),
+        ("Your tools", "Gmail and Outlook, Google Sheets, forms, payments, WhatsApp and Telegram."),
+        ("Websites and dashboards", "Built by hand and wired into your systems, so you can see everything working.")])}</section>
+{closer(heading="Let's find the hours <em>you're losing.</em>")}"""
+    graph = [{"@type": "ProfilePage", "@id": f"{ORIGIN}/about/#page", "mainEntity": {"@id": f"{ORIGIN}/#besfort"}},
+             breadcrumbs(trail)]
+    return page("/about/", "About Bes | Automation Developer in Leeds",
+                "Besfort Hyseni builds automations and the screens in front of them for UK small businesses, from "
+                "the first call to the system running.", body, graph, current="/about/",
+                image="/assets/screenshots/portrait.jpg")
+
+
+def contact_page():
+    trail = [("/", "Home"), ("/contact/", "Contact")]
+    tips = "".join(f"<li>{x}</li>" for x in ["What the job is", "Roughly how often it happens",
+                                              "Which tools you use for it today"])
+    body = f"""{crumbs(trail)}<div class="hero" style="padding-top:28px">
+<h1 class="big">What's eating<br><span class="hl">your week?</span></h1>
+<p class="sub">Tell me in a line or two. I'll reply within two working days to set up a free 15-minute call.</p></div>
+<section><h2 class="big2">Worth <em>mentioning.</em></h2><ul class="ticks">{tips}</ul></section>
+{closer(heading="Book a free <em>15-minute call.</em>", line="No jargon, no obligation, and the price is agreed before any work starts.")}"""
+    return page("/contact/", "Contact | Book a Free 15-Minute Call | Bes",
+                "Tell me which job is taking too long and I'll reply within two working days to set up a free "
+                "15-minute call.", body, [breadcrumbs(trail)], current="/contact/")
+
+
 def write(path, content):
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.strip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -645,7 +889,11 @@ def write(path, content):
 
 
 def main():
-    urls = ["/"]
+    urls = []
+    for path, build in [("/", home), ("/what-i-automate/", automate_page), ("/how-it-works/", how_page),
+                        ("/about/", about_page), ("/contact/", contact_page)]:
+        write(path, build())
+        urls.append(path)
     for l in LANDINGS:
         write(l["path"], landing(l))
         urls.append(l["path"])
@@ -668,6 +916,12 @@ def main():
         "> Besfort Hyseni (Bes) builds automations for UK small businesses: AI customer-email inboxes, order and "
         "booking pipelines, follow-ups, reporting dashboards and the websites wired into them, mostly in n8n. "
         "Every project starts with a free 15-minute call and a price agreed before work starts.",
+        "",
+        "## Start here",
+        f"- [Home]({ORIGIN}/): scale the business, let tech run the operations.",
+        f"- [What I automate]({ORIGIN}/what-i-automate/): " + "; ".join(text(p["job"]) for p in PROCESSES) + ".",
+        f"- [How it works]({ORIGIN}/how-it-works/): free 15-minute call, fixed price, built and looked after.",
+        f"- [About]({ORIGIN}/about/): Besfort Hyseni, based in Leeds.",
         "",
         "## Services",
     ] + [f"- [{text(l['title']).split(' | ')[0]}]({ORIGIN}{l['path']}): {text(l['description'])}" for l in LANDINGS] + [

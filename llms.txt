@@ -2,6 +2,12 @@
 
 > Besfort Hyseni (Bes) builds automations for UK small businesses: AI customer-email inboxes, order and booking pipelines, follow-ups, reporting dashboards and the websites wired into them, mostly in n8n. Every project starts with a free 15-minute call and a price agreed before work starts.
 
+## Start here
+- [Home](https://besiserver.co.uk/): scale the business, let tech run the operations.
+- [What I automate](https://besiserver.co.uk/what-i-automate/): Answering the same emails; Orders and bookings; Chasing payments and replies; Copying data between apps; End-of-week reports; Messages after hours.
+- [How it works](https://besiserver.co.uk/how-it-works/): free 15-minute call, fixed price, built and looked after.
+- [About](https://besiserver.co.uk/about/): Besfort Hyseni, based in Leeds.
+
 ## Services
 - [AI Automation Agency for UK Small Businesses](https://besiserver.co.uk/ai-automation-agency/): AI automations that answer customer emails, sort enquiries and handle admin for UK small businesses — built on your own tools, with you in control.
 - [Business Automation Consultant for Small Businesses](https://besiserver.co.uk/business-automation/): Automate orders, bookings, follow-ups, reports and admin. A UK automation consultant who builds it and looks after it, with the price agreed upfront.
@@ -10,7 +16,7 @@
 
 ## Case studies
 - [Birria Birria](https://besiserver.co.uk/work/birria-birria/): An order-to-kitchen system for a birria restaurant in Leeds that turns scattered DMs and online orders into a single live prep queue.
-- [Abode Email Support](https://besiserver.co.uk/work/abode-email-support/): An AI support inbox for Abode in Leeds: every customer email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.
+- [Abode Email Support](https://besiserver.co.uk/work/abode-email-support/): An AI support inbox for Abode in Leeds, built on the Outlook they already used: every customer email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.
 - [Blood Testing Panel](https://besiserver.co.uk/work/blood-testing-panel/): A blood-panel dashboard that ingests lab results and turns rows of numbers into a readable, colour-coded health story.
 - [Trading Tool](https://besiserver.co.uk/work/trading-tool/): A trading tool that pulls live market data, runs a configurable rule set, and surfaces clean signals on a single screen.
 

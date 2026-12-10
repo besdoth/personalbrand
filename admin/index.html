@@ -467,7 +467,7 @@ $("#logoutBtn").addEventListener("click", async () => {
 });
 
 /* --------------------------------------------------------------- visitors */
-/* The site has one URL; each screen is known by its headline. */
+/* Older visits came from the one-page design; each screen was known by its headline. */
 const SCREENS = [
   [/^scale the business/i, "Home"],
   [/^manual work/i, "Home"],
@@ -477,7 +477,8 @@ const SCREENS = [
 ];
 /* Static pages (landing pages, case studies) have their own URLs. */
 const PAGE_NAMES = {
-  "/": "Home", "/work/": "Case studies", "/ai-automation-agency/": "AI automation page",
+  "/": "Home", "/what-i-automate/": "What I automate", "/how-it-works/": "How it works", "/about/": "About",
+  "/contact/": "Contact", "/work/": "Case studies", "/ai-automation-agency/": "AI automation page",
   "/business-automation/": "Business automation page", "/n8n-automation/": "n8n page", "/leeds/": "Leeds page"
 };
 function pageName(path) {

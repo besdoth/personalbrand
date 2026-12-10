@@ -99,6 +99,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer a{text-decoration:none}
 @media (max-width:760px){.feature,.book-wrap{grid-template-columns:1fr}.brand span{display:none}section{padding-top:56px}}
+/* bold pages: home, what I automate, how it works, about, contact */
+:root{--hot:#d8452a}
+body{overflow-x:clip}
+.hero{padding:clamp(48px,8vw,96px) 0 0}
+.big{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(46px,9vw,118px);line-height:.94;letter-spacing:-.045em;margin:18px 0 0;max-width:none}
+.big2{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5.6vw,68px);line-height:.98;letter-spacing:-.04em;max-width:18ch}
+.big em,.big2 em{font-family:Serif,Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--hot)}
+.hl{background:var(--hot);color:#fff;padding:0 .14em .04em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sub{font-size:clamp(19px,2.3vw,24px);line-height:1.45;max-width:38ch;margin:28px 0 0;color:rgba(22,23,15,.8)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+.btn{display:inline-flex;gap:14px;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;font:700 18px/1 Archivo,sans-serif;padding:20px 26px;border-radius:12px}
+.btn:hover{background:var(--hot)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.facts span{font-family:Mono,monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:rgba(22,23,15,.72)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:210px;padding:24px;background:var(--card);border-radius:18px;text-decoration:none;border:2px solid transparent}
+.tile:hover{border-color:var(--ink)}
+.tile b{font:800 clamp(25px,2.6vw,31px)/1.06 Archivo,sans-serif;letter-spacing:-.03em}
+.tile span{display:flex;justify-content:space-between;gap:12px;font-weight:700;color:var(--hot)}
+.more{margin-top:22px;font-weight:700}
+.more a{color:var(--hot)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px;margin-top:34px}
+.three div{border-top:3px solid var(--ink);padding-top:18px}
+.three i{display:block;font:800 64px/1 Archivo,sans-serif;font-style:normal;color:var(--hot);letter-spacing:-.04em}
+.three b{display:block;font:800 26px/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin-top:12px}
+.three p{margin:8px 0 0;color:rgba(22,23,15,.7)}
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(24px,calc(50vw - 516px));padding-right:max(24px,calc(50vw - 516px))}
+.dark{background:var(--ink);color:var(--paper);margin-top:96px;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+.dark .big2{color:var(--paper)}
+main:has(>.dark:last-child)+footer{margin-top:0}
+.closer{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.closer p{color:rgba(244,242,234,.75);font-size:19px;max-width:34ch;margin:22px 0 0}
+.dark form{background:rgba(244,242,234,.06);border:1px solid rgba(244,242,234,.18);border-radius:18px}
+.rows{margin-top:30px;border-top:3px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px 32px;padding:30px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.prow h3{font:800 clamp(26px,3vw,34px)/1.05 Archivo,sans-serif;letter-spacing:-.03em}
+.prow small{display:block;font-family:Mono,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.prow p{margin:0;color:rgba(22,23,15,.78)}
+.prow .now{color:var(--ink);font-weight:600}
+.prow a{color:var(--hot);font-weight:700;text-decoration:none;display:inline-block;margin-top:10px}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.types div{background:var(--card);border-radius:18px;padding:22px}
+.types b{font:800 22px/1.15 Archivo,sans-serif;letter-spacing:-.02em}
+.types p{margin:8px 0 0;font-size:15.5px;color:rgba(22,23,15,.7)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tools span{font:700 clamp(17px,2vw,21px)/1 Archivo,sans-serif;letter-spacing:-.01em;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:99px}
+.tools span:last-child{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:34px}
+.me img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
+.me p{font-size:20px;line-height:1.55;margin:0 0 16px;color:rgba(22,23,15,.82)}
+@media (max-width:900px){.tiles,.types{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:1fr 1fr}.prow h3{grid-column:1/-1}}
+@media (max-width:640px){.tiles,.types,.three,.closer,.me,.prow{grid-template-columns:1fr}.tile{min-height:0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://besiserver.co.uk/#business", "name": "Bes", "alternateName": "Bes — automation for small businesses", "url": "https://besiserver.co.uk/", "image": "https://besiserver.co.uk/assets/og.jpg", "description": "Automation for UK small businesses: AI customer-email inboxes, order and booking pipelines, follow-ups, reporting dashboards and websites wired into them.", "founder": {"@type": "Person", "@id": "https://besiserver.co.uk/#besfort", "name": "Besfort Hyseni", "jobTitle": "Automation developer", "url": "https://besiserver.co.uk/"}, "areaServed": [{"@type": "Country", "name": "United Kingdom"}, {"@type": "City", "name": "Leeds"}], "knowsAbout": ["Business process automation", "AI automation", "n8n", "Workflow automation", "AI agents", "Email automation", "Web development"]}, {"@type": "Service", "@id": "https://besiserver.co.uk/leeds/#service", "name": "Automation and web development for Leeds businesses.", "serviceType": "Automation and web development", "description": "Automation and web development for Leeds businesses — ordering systems, AI email inboxes and dashboards, for clients like Birria Birria and Abode.", "provider": {"@id": "https://besiserver.co.uk/#business"}, "areaServed": [{"@type": "Country", "name": "United Kingdom"}, {"@type": "City", "name": "Leeds"}], "url": "https://besiserver.co.uk/leeds/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you work with businesses outside Leeds?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — across the UK, remotely."}}, {"@type": "Question", "name": "Can you build my website too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Websites are built by hand, quick on phones, and connected to your automations, so the site does real work."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every project gets a fixed price after a free 15-minute call, agreed before any work starts."}}, {"@type": "Question", "name": "What kinds of Leeds businesses do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "So far a restaurant and a company handling its customer support by email — the work suits any small business with repetitive admin."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://besiserver.co.uk/"}, {"@type": "ListItem", "position": 2, "name": "Leeds", "item": "https://besiserver.co.uk/leeds/"}]}]}</script>
 <script defer src="/assets/js/track.js"></script>
@@ -107,7 +159,7 @@ footer a{text-decoration:none}
 <body>
 <header><div class="wrap">
 <a class="brand" href="/">Bes<span>automation for small businesses</span></a>
-<nav class="nav"><a href="/work/">Work</a><a href="/ai-automation-agency/">AI automation</a><a href="/n8n-automation/">n8n</a><a href="/leeds/" aria-current="page">Leeds</a><a class="book" href="#book">Book a call</a></nav>
+<nav class="nav"><a href="/what-i-automate/">What I automate</a><a href="/work/">Work</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a class="book" href="/contact/">Book a call</a></nav>
 </div></header>
 <main class="wrap">
 <p class="crumbs"><a href="/">Home</a> / Leeds</p>
@@ -116,7 +168,7 @@ footer a{text-decoration:none}
 <p class="lede">From a Leeds restaurant's online ordering to an AI inbox that answers a Leeds company's customer emails, I build the systems that take admin off small businesses — and the websites in front of them.</p>
 <div class="ctas"><a class="cta" href="#book">Book a free 15-min call →</a><a class="cta alt" href="/work/">See what I've automated →</a></div>
 <section><div class="label"><span>What I automate</span><span>06 areas</span></div><div class="cards"><div class="card"><div class="n">01</div><h3>Orders &amp; bookings</h3><p>Website orders, DMs and phone bookings land in one queue and get confirmed automatically. Nothing lost on a busy night.</p></div><div class="card"><div class="n">02</div><h3>Customer follow-ups</h3><p>Enquiries answered in minutes, reminders sent, reviews requested and regulars invited back — without you typing a thing.</p></div><div class="card"><div class="n">03</div><h3>Reports &amp; dashboards</h3><p>Sales, stock and bookings in one live view, instead of rebuilding spreadsheets at the end of every week.</p></div><div class="card"><div class="n">04</div><h3>Email &amp; customer support</h3><p>Customer emails read, sorted and answered for you — with anything important, like a refund, sent to your phone for a yes or no.</p></div><div class="card"><div class="n">05</div><h3>Admin &amp; data entry</h3><p>Invoices, sheets and CRMs kept in sync automatically. No more copying the same details into three places.</p></div><div class="card"><div class="n">06</div><h3>Websites that do the work</h3><p>A site wired into your systems, so orders, bookings and enquiries flow straight to where they're handled.</p></div></div></section>
-<section><div class="label"><span>Built for Leeds businesses</span><span>02</span></div><div class="cases"><a class="case" href="/work/birria-birria/"><div class="shot"><img src="/assets/screenshots/birriabirria.jpg" alt="Birria Birria&#x27;s online ordering page" width="1800" height="963" loading="lazy"></div><h3>Birria Birria</h3><p>Website orders, Instagram DMs and walk-ups funnelled into one live prep queue.</p><div class="label">Hospitality · ordering &amp; ops →</div></a><a class="case" href="/work/abode-email-support/"><div class="shot"><img src="/assets/screenshots/abode.jpg" alt="The n8n workflow behind Abode&#x27;s AI support inbox" width="1800" height="932" loading="lazy"></div><h3>Abode Email Support</h3><p>An AI inbox that sorts, answers and refunds customer emails — with a yes/no from the owner on Telegram.</p><div class="label">Customer service · email →</div></a></div></section>
+<section><div class="label"><span>Built for Leeds businesses</span><span>02</span></div><div class="cases"><a class="case" href="/work/birria-birria/"><div class="shot"><img src="/assets/screenshots/birriabirria.jpg" alt="Birria Birria&#x27;s online ordering page" width="1800" height="963" loading="lazy"></div><h3>Birria Birria</h3><p>Website orders, Instagram DMs and walk-ups funnelled into one live prep queue.</p><div class="label">Hospitality · ordering &amp; ops →</div></a><a class="case" href="/work/abode-email-support/"><div class="shot"><img src="/assets/screenshots/abode.jpg" alt="The n8n workflow behind Abode&#x27;s AI support inbox, shown in its Gmail version" width="1800" height="932" loading="lazy"></div><h3>Abode Email Support</h3><p>An AI inbox on their existing Outlook that sorts, answers and refunds customer emails, with a yes/no from the owner on Telegram.</p><div class="label">Customer service · email →</div></a></div></section>
 <section><div class="label"><span>How it works</span><span>04 steps</span></div><div class="cards"><div class="card"><div class="n">01</div><h3>A free 15-minute call</h3><p>Tell me what eats your week. No jargon, no obligation.</p></div><div class="card"><div class="n">02</div><h3>A clear plan</h3><p>What I'd automate, what it saves you, and the price — agreed before any work starts.</p></div><div class="card"><div class="n">03</div><h3>Built around you</h3><p>Set up on the tools you already use and tested on your real orders, emails and data.</p></div><div class="card"><div class="n">04</div><h3>Running and supported</h3><p>I keep an eye on it and adjust it as your business grows.</p></div></div></section>
 <section><h2>Websites that do the work</h2><div class="prose"><p>If you need a website, it's built by hand, fast on phones, and wired into your systems — so orders, bookings and enquiries go straight to where they're handled, not just into an inbox.</p></div></section>
 <section><div class="label"><span>Questions</span><span>04</span></div><details><summary>Do you work with businesses outside Leeds?</summary><p>Yes — across the UK, remotely.</p></details><details><summary>Can you build my website too?</summary><p>Yes. Websites are built by hand, quick on phones, and connected to your automations, so the site does real work.</p></details><details><summary>How much does it cost?</summary><p>Every project gets a fixed price after a free 15-minute call, agreed before any work starts.</p></details><details><summary>What kinds of Leeds businesses do you work with?</summary><p>So far a restaurant and a company handling its customer support by email — the work suits any small business with repetitive admin.</p></details></section>
@@ -143,7 +195,7 @@ footer a{text-decoration:none}
 </main>
 <footer><div class="wrap">
 <span>Built by hand · © 2026 Besfort Hyseni</span>
-<nav><a href="/">Home</a><a href="/work/">Case studies</a><a href="/ai-automation-agency/">AI automation</a><a href="/business-automation/">Business automation</a><a href="/n8n-automation/">n8n</a><a href="/leeds/">Leeds</a></nav>
+<nav><a href="/">Home</a><a href="/what-i-automate/">What I automate</a><a href="/work/">Case studies</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/ai-automation-agency/">AI automation</a><a href="/business-automation/">Business automation</a><a href="/n8n-automation/">n8n</a><a href="/leeds/">Leeds</a></nav>
 </div></footer>
 </body>
 </html>
