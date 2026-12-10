@@ -108,8 +108,7 @@ npx wrangler d1 execute besi-analytics --remote --command \
 
 ```
 assets/js/track.js      the tracker — batches nothing, sends small JSON beacons
-functions/_responsive.js  the mobile layer for the exported design
-functions/_middleware.js  injects both into every HTML response
+functions/_middleware.js  redirects www and pages.dev to besiserver.co.uk
 functions/_auth.js      sign-in cookie, lockout helpers, IP hashing
 functions/api/track.js  receives events, stamps geo from the edge, writes to D1
 functions/api/login.js  password -> session cookie (with lockout); logout.js ends it
@@ -117,18 +116,17 @@ functions/api/stats.js  aggregate queries for the dashboard (signed-in only)
 functions/api/visitors.js  per-visit list and timelines (signed-in only)
 functions/api/enquiry.js   receives the Enquiries form (honeypot + 5/hour per address)
 functions/api/enquiries.js the Leads tab's list (signed-in only)
-assets/js/enquiry.js       sends the form; injected like the tracker, so opting out of tracking doesn't break it
+assets/js/enquiry.js       sends the form; separate from the tracker, so opting out of tracking doesn't break it
 functions/api/health.js unauthenticated wiring check
 admin/index.html        the dashboard
 schema.sql              the table
 _routes.json            keeps Functions off static assets (fewer invocations)
 ```
 
-**Why middleware and not a `<script>` tag in `index.html`:** `index.html` is a
-generated Claude Design bundle. Re-exporting the design overwrites the entire
-file, so a tag pasted in there would vanish on your next publish. Injecting at
-the edge means **the tracking survives every future redesign** — you never have
-to remember to re-add it.
+**Where the scripts come from:** every page is built by
+`scripts/build_pages.py`, which puts the tracker, the enquiry script and the
+Google tag into each page's `<head>`. A new page added to the script gets them
+automatically.
 
 **Why the numbers differ from Cloudflare Web Analytics:** that product samples
 traffic and reports rounded aggregates. This counts every event it receives.
@@ -138,13 +136,13 @@ accurate of the two.
 ## Google Analytics
 
 Google Tag Manager container **`GTM-T3QVFWTX`** is added to every page of the
-site (not `/admin`) by `functions/_middleware.js`, straight after `<head>`, so it
-survives design re-exports. What it sends is configured in Tag Manager (the
-container's Google Analytics tag); publish changes there, not here.
+site (not `/admin`) by `scripts/build_pages.py`, straight after `<head>`. What it
+sends is configured in Tag Manager (the container's Google Analytics tag);
+publish changes there, not here.
 
 - `/?optout=1` keeps a device out of Google Analytics as well as this tracker.
-- The site has one URL, so Google Analytics records one page per visit. The
-  screen-by-screen journey is in `/admin` → Visitors.
+- Each page has its own URL, so Google Analytics and `/admin` → Visitors both
+  show the page-by-page journey.
 
 ## Privacy
 
