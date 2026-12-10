@@ -16,7 +16,7 @@
 
 ## Case studies
 - [Birria Birria](https://besiserver.co.uk/work/birria-birria/): An order-to-kitchen system for a birria restaurant in Leeds that turns scattered DMs and online orders into a single live prep queue.
-- [Abode Email Support](https://besiserver.co.uk/work/abode-email-support/): An AI support inbox for Abode in Leeds: every customer email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.
+- [Abode Email Support](https://besiserver.co.uk/work/abode-email-support/): An AI support inbox for Abode in Leeds, built on the Outlook they already used: every customer email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.
 - [Blood Testing Panel](https://besiserver.co.uk/work/blood-testing-panel/): A blood-panel dashboard that ingests lab results and turns rows of numbers into a readable, colour-coded health story.
 - [Trading Tool](https://besiserver.co.uk/work/trading-tool/): A trading tool that pulls live market data, runs a configurable rule set, and surfaces clean signals on a single screen.
 

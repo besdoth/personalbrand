@@ -95,27 +95,31 @@ CASES = [
     {
         "slug": "abode-email-support", "title": "Abode Email Support", "category": "Customer service · email",
         "place": "Leeds", "image": "abode.jpg", "w": 1800, "h": 932,
-        "alt": "The n8n workflow behind Abode's AI support inbox",
+        "alt": "The n8n workflow behind Abode's AI support inbox, shown in its Gmail version",
+        "caption": "The workflow, shown in its Gmail version. Abode's runs on Outlook: the inbox step is swapped for whatever a business already uses.",
         "meta_title": "Abode: AI Customer Email Support Automation | Bes",
-        "short": "An AI inbox that sorts, answers and refunds customer emails — with a yes/no from the owner on Telegram.",
-        "summary": "An AI support inbox for Abode in Leeds: every customer email is read, sorted and answered "
-                   "automatically, and refunds wait for a yes on Telegram before they go out.",
-        "role": "Automation design, build", "stack": "n8n, Gmail, OpenAI agents, payments API, Telegram",
+        "short": "An AI inbox on their existing Outlook that sorts, answers and refunds customer emails, with a yes/no from the owner on Telegram.",
+        "summary": "An AI support inbox for Abode in Leeds, built on the Outlook they already used: every customer "
+                   "email is read, sorted and answered automatically, and refunds wait for a yes on Telegram before they go out.",
+        "role": "Automation design, build", "stack": "n8n, Outlook, OpenAI agents, payments API, Telegram",
         "live": None,
         "problem": "Every customer email landed in one inbox and was answered by hand — general questions, "
                    "account and payment queries, and refund requests all in the same queue. Busy days meant "
                    "slow replies, and every refund meant checking the payment by hand first.",
         "steps": [
-            "A Gmail trigger picks up each new email with its full thread, and an AI classifier sorts it: "
+            "An Outlook trigger picks up each new email with its full conversation, and an AI classifier sorts it: "
             "general support, an account or payment question, or a refund.",
             "Each type goes to its own AI agent. General questions are answered straight away; account "
             "questions look up the customer and their payments before replying.",
             "Refund requests go to the owner on Telegram first. Approved refunds are processed and confirmed "
-            "by email; declined ones get a polite reply. Every reply is sent from Gmail, marked read and "
+            "by email; declined ones get a polite reply. Every reply is sent from Outlook, marked read and "
             "logged to Telegram.",
         ],
-        "impact": "The inbox now runs itself: routine emails are answered without anyone opening Gmail, and "
+        "impact": "The inbox now runs itself: routine emails are answered without anyone opening Outlook, and "
                   "the owner only steps in to approve a refund from their phone.",
+        "fit": "Abode already ran on Outlook, so the system was built around it. Nobody switched email, "
+               "learned new software or moved their data. The same build connects to Gmail, Microsoft 365 or Google "
+               "Workspace, Excel or Google Sheets, WhatsApp or Telegram: whatever is already in the business.",
     },
     {
         "slug": "blood-testing-panel", "title": "Blood Testing Panel", "category": "Health · data &amp; reporting",
@@ -191,7 +195,7 @@ LANDINGS = [
         "why": ("Why a small, hands-on agency",
                 "<p>You deal with the person who builds it. No account managers and no handovers — I design the "
                 "automation, build it and look after it.</p><p>Everything is built around tools you already use "
-                "— Gmail, Google Sheets, your website, Telegram — in n8n, so your workflows stay visible and "
+                "— Outlook or Gmail, Excel or Google Sheets, your website, WhatsApp or Telegram — in n8n, so your workflows stay visible and "
                 "you're not locked into a platform you can't see inside.</p>"),
         "faq": [
             ("How much does AI automation cost?", "It depends on what's involved, so every project gets a fixed "
@@ -266,7 +270,7 @@ LANDINGS = [
               ("Can be self-hosted", "Your workflows and data can stay on infrastructure you control."),
               ("Visible, not a black box", "Every workflow is a diagram you can open and follow step by step.")]),
             ("What I build with n8n",
-             "<ul class=\"ticks\"><li>AI support inboxes: Gmail trigger → AI classifier → agents that reply → "
+             "<ul class=\"ticks\"><li>AI support inboxes: Outlook or Gmail trigger → AI classifier → agents that reply → "
              "Telegram approvals.</li><li>Order pipelines: webhooks from your site and DMs → one queue → Google Sheets.</li>"
              "<li>Lead and enquiry routing, with instant alerts to your phone.</li>"
              "<li>Scheduled reports and dashboards fed from your own tools.</li>"
@@ -456,6 +460,9 @@ main:has(>.dark:last-child)+footer{margin-top:0}
 .types div{background:var(--card);border-radius:18px;padding:22px}
 .types b{font:800 22px/1.15 Archivo,sans-serif;letter-spacing:-.02em}
 .types p{margin:8px 0 0;font-size:15.5px;color:rgba(22,23,15,.7)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tools span{font:700 clamp(17px,2vw,21px)/1 Archivo,sans-serif;letter-spacing:-.01em;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:99px}
+.tools span:last-child{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:34px}
 .me img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
 .me p{font-size:20px;line-height:1.55;margin:0 0 16px;color:rgba(22,23,15,.82)}
@@ -649,16 +656,19 @@ def case_page(c, nxt):
     live = (f'<div><b>Live</b><a href="{c["live"]}" rel="noopener">{c["live"].split("//")[1].strip("/")} ↗</a></div>'
             if c["live"] else "<div><b>Live</b>Private</div>")
     steps = "".join(f"<li><span>{s}</span></li>" for s in c["steps"])
+    fit = (f'<section><div class="label"><span>Built on what they already used</span><span></span></div>'
+           f'<div class="prose"><p>{c["fit"]}</p></div></section>' if c.get("fit") else "")
     body = f"""{crumbs(trail)}
 <p class="eyebrow">Case study · {c["category"]}{" · " + c["place"] if c["place"] else ""}</p>
 <h1>{c["title"]}</h1>
 <p class="lede">{c["summary"]}</p>
 <div class="meta"><div><b>Role</b>{c["role"]}</div><div><b>Stack</b>{c["stack"]}</div><div><b>Status</b>Running</div>{live}</div>
 <figure class="figure"><div class="shot"><img src="/assets/screenshots/{c["image"]}" alt="{escape(c["alt"])}" width="{c["w"]}" height="{c["h"]}"></div>
-<figcaption>{escape(c["alt"])}</figcaption></figure>
+<figcaption>{escape(c.get("caption", c["alt"]))}</figcaption></figure>
 <section><div class="label"><span>01 — The problem</span><span></span></div><div class="prose"><p>{c["problem"]}</p></div></section>
 <section><div class="label"><span>02 — The system</span><span></span></div><ol class="steps">{steps}</ol></section>
 <section><div class="label"><span>03 — The impact</span><span></span></div><p class="impact">{c["impact"]}</p></section>
+{fit}
 <section><div class="label"><span>Next case study</span><span></span></div>
 <p><a class="cta" href="/work/{nxt["slug"]}/">{nxt["title"]} →</a></p>
 <div class="related"><a class="cta alt" href="/business-automation/">Business automation →</a><a class="cta alt" href="/ai-automation-agency/">AI automation →</a><a class="cta alt" href="/n8n-automation/">n8n automation →</a></div></section>
@@ -723,6 +733,9 @@ BUSINESS_TYPES = [
     ("Online shops", "Order updates, returns, stock alerts and customer questions."),
 ]
 
+TOOLS = ["Outlook", "Gmail", "Microsoft 365", "Google Workspace", "Excel", "Google Sheets", "WhatsApp", "Telegram",
+         "Your website", "Card payments", "Booking systems", "Most tools with an API"]
+
 THREE = [("Free 15-min call", "Tell me what's slowing you down."),
          ("Fixed price", "A clear plan and price, agreed before any work starts."),
          ("Built and running", "Set up on your tools, then looked after as you grow.")]
@@ -764,6 +777,9 @@ def home():
 </div>
 <section><h2 class="big2">What's taking <em>too long?</em></h2><div class="tiles">{tiles}</div>
 <p class="more">Something else? <a href="/contact/">Tell me about it →</a></p></section>
+<section><h2 class="big2">Works with what you <em>already use.</em></h2>
+<p class="sub">No switching, no new software to learn. I connect to the tools already in your business.</p>
+<div class="tools">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></section>
 <section id="proof"><h2 class="big2">Already running for <em>real businesses.</em></h2>
 {case_cards(["birria-birria", "abode-email-support", "blood-testing-panel"])}
 <p class="more"><a href="/work/">All case studies →</a></p></section>
@@ -787,7 +803,7 @@ def automate_page():
     types = "".join(f"<div><b>{h}</b><p>{t}</p></div>" for h, t in BUSINESS_TYPES)
     body = f"""{crumbs(trail)}<div class="hero" style="padding-top:28px">
 <h1 class="big">If it's repetitive,<br><span class="hl">it can run itself.</span></h1>
-<p class="sub">The jobs I take off small businesses most often.</p></div>
+<p class="sub">The jobs I take off small businesses most often, built on the tools you already use.</p></div>
 <section><div class="rows">{"".join(rows)}</div></section>
 <section><h2 class="big2">Who it's <em>for.</em></h2><div class="types">{types}</div>
 <p class="more">Don't see yours? <a href="/contact/">Tell me what takes too long →</a></p></section>

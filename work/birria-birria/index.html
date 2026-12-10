@@ -143,6 +143,9 @@ main:has(>.dark:last-child)+footer{margin-top:0}
 .types div{background:var(--card);border-radius:18px;padding:22px}
 .types b{font:800 22px/1.15 Archivo,sans-serif;letter-spacing:-.02em}
 .types p{margin:8px 0 0;font-size:15.5px;color:rgba(22,23,15,.7)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tools span{font:700 clamp(17px,2vw,21px)/1 Archivo,sans-serif;letter-spacing:-.01em;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:99px}
+.tools span:last-child{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin-top:34px}
 .me img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
 .me p{font-size:20px;line-height:1.55;margin:0 0 16px;color:rgba(22,23,15,.82)}
@@ -169,6 +172,7 @@ main:has(>.dark:last-child)+footer{margin-top:0}
 <section><div class="label"><span>01 — The problem</span><span></span></div><div class="prose"><p>Orders arrived from three directions at once — the website, Instagram DMs and the counter — and were reconciled by hand on a busy service. Tickets went missing, prep order was guesswork, and the end-of-day totals were rebuilt from memory and a calculator.</p></div></section>
 <section><div class="label"><span>02 — The system</span><span></span></div><ol class="steps"><li><span>A responsive ordering front end takes online orders and normalises every incoming ticket into the same shape, whatever channel it arrived from.</span></li><li><span>An n8n pipeline listens on webhooks, merges the channels, and sorts the queue by prep time rather than arrival order.</span></li><li><span>The kitchen reads one live prep list; customers receive automatic status messages; sales and stock roll into a sheet at close with no manual entry.</span></li></ol></section>
 <section><div class="label"><span>03 — The impact</span><span></span></div><p class="impact">Order handling per ticket fell sharply, and the lost-DM problem on busy nights disappeared.</p></section>
+
 <section><div class="label"><span>Next case study</span><span></span></div>
 <p><a class="cta" href="/work/abode-email-support/">Abode Email Support →</a></p>
 <div class="related"><a class="cta alt" href="/business-automation/">Business automation →</a><a class="cta alt" href="/ai-automation-agency/">AI automation →</a><a class="cta alt" href="/n8n-automation/">n8n automation →</a></div></section>
