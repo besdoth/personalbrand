@@ -343,7 +343,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .eyebrow,.crumbs,.nav,.label{font-family:Mono,ui-monospace,monospace}
 header{position:sticky;top:0;z-index:10;background:rgba(244,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:62px;padding-top:8px;padding-bottom:8px}
@@ -442,7 +442,7 @@ body{overflow-x:clip}
 .three i{display:block;font:800 64px/1 Archivo,sans-serif;font-style:normal;color:var(--hot);letter-spacing:-.04em}
 .three b{display:block;font:800 26px/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin-top:12px}
 .three p{margin:8px 0 0;color:rgba(22,23,15,.7)}
-.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(24px,calc(50vw - 516px));padding-right:max(24px,calc(50vw - 516px))}
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(24px,calc(50vw - 576px));padding-right:max(24px,calc(50vw - 576px))}
 .dark{background:var(--ink);color:var(--paper);margin-top:96px;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
 .dark .big2{color:var(--paper)}
 main:has(>.dark:last-child)+footer{margin-top:0}
@@ -468,6 +468,138 @@ main:has(>.dark:last-child)+footer{margin-top:0}
 .me p{font-size:20px;line-height:1.55;margin:0 0 16px;color:rgba(22,23,15,.82)}
 @media (max-width:900px){.tiles,.types{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:1fr 1fr}.prow h3{grid-column:1/-1}}
 @media (max-width:640px){.tiles,.types,.three,.closer,.me,.prow{grid-template-columns:1fr}.tile{min-height:0}}
+/* site frame: dark top bar with one pill button, dark footer with a big wordmark */
+header{background:var(--ink);color:var(--paper);border-bottom:0;backdrop-filter:none}
+header .wrap{flex-wrap:nowrap;gap:24px;min-height:72px}
+header .brand{color:var(--paper)}
+header .brand span{color:rgba(244,242,234,.55)}
+header .nav{margin-left:auto;font-family:Archivo,sans-serif;font-size:15px;letter-spacing:0;text-transform:none;gap:6px 26px}
+header .nav a{color:rgba(244,242,234,.72)}
+header .nav a:hover,header .nav a[aria-current]{color:var(--paper)}
+.pill{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:var(--hot);color:#fff;text-decoration:none;font:700 15px/1 Archivo,sans-serif;padding:13px 18px;border-radius:999px}
+.pill:hover{background:#b9361f}
+.pill.lg{font-size:17px;padding:18px 24px}
+.pill.ink{background:var(--ink)}
+.pill.ink:hover{background:var(--hot)}
+.pill.white{background:#fff;color:var(--ink)}
+.menu{display:none;position:relative;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;border:1px solid rgba(244,242,234,.35);border-radius:999px;padding:10px 16px;font:600 15px/1 Archivo,sans-serif}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:" +"}
+.menu[open] summary::after{content:" –"}
+.menu nav{position:absolute;right:0;top:calc(100% + 10px);width:min(280px,calc(100vw - 32px));background:var(--ink);border:1px solid rgba(244,242,234,.16);border-radius:16px;padding:10px;display:grid}
+.menu nav a{padding:12px 12px;text-decoration:none;font:600 17px/1.2 Archivo,sans-serif;border-radius:10px}
+.menu nav a:hover{background:rgba(244,242,234,.08)}
+.menu nav a:last-child{background:var(--hot);color:#fff;margin-top:6px}
+@media (max-width:860px){header .nav,header>.wrap>.pill{display:none}.menu{display:block}}
+footer{background:var(--ink);color:var(--paper);border-top:1px solid rgba(244,242,234,.1);padding:64px 0 0;font:15px/1.6 Archivo,system-ui,sans-serif;letter-spacing:0;text-transform:none;overflow:hidden}
+footer .wrap{display:block}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.fabout b{font:400 34px/1 Serif,Georgia,serif}
+.fabout p{color:rgba(244,242,234,.65);max-width:34ch;margin:12px 0 20px}
+footer nav{display:grid;gap:8px;align-content:start}
+footer nav a{color:rgba(244,242,234,.72)}
+footer nav a:hover{color:var(--paper)}
+.fbase{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid rgba(244,242,234,.12);font-family:Mono,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,242,234,.5)}
+.fbase a{color:inherit}
+.fword{font:400 clamp(150px,30vw,400px)/.78 Serif,Georgia,serif;letter-spacing:-.04em;color:rgba(244,242,234,.07);margin-top:20px;white-space:nowrap}
+main:has(>.bleed:last-child)+footer{margin-top:0}
+@media (max-width:640px){.fcols{grid-template-columns:1fr 1fr}.fabout{grid-column:1/-1}}
+/* home: split hero, showcase, alternating bands */
+.hh{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:52px;align-items:center;padding:clamp(40px,6vw,72px) 0 0}
+.hh h1{font:800 clamp(38px,4vw,58px)/1.02 Archivo,system-ui,sans-serif;letter-spacing:-.045em;margin:0;max-width:none}
+.hh h1 span{color:var(--hot)}
+.lines{margin-top:24px;font:500 clamp(19px,1.9vw,23px)/1.4 Archivo,sans-serif;letter-spacing:-.01em}
+.lines p{margin:0}
+.small{margin:18px 0 0;color:rgba(22,23,15,.7);max-width:44ch}
+.hbtns{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px}
+.go{font-weight:700;text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+.go:hover{color:var(--hot)}
+.note{margin:22px 0 0;font-size:14px;color:rgba(22,23,15,.6)}
+.tabs{display:flex;gap:6px}
+.tabs button{font:600 15px/1 Archivo,sans-serif;padding:13px 18px;border:0;background:#e3dfd2;color:var(--ink);border-radius:12px 12px 0 0;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.frame{background:var(--ink);padding:8px;border-radius:0 16px 16px 16px}
+.screen{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:10px;background:#2a2b24}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s}
+.screen img.on{opacity:1}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:10px;margin-top:8px;padding:12px 14px}
+.sbar b{display:block;font-size:15px;line-height:1.3}
+.sbar small{display:block;color:var(--mute);font-size:12.5px}
+.ctrl{display:flex;gap:8px;flex:none}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:600 14px/1 Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.sfoot{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(244,242,234,.6);padding:8px 6px 2px}
+.sfoot a{color:var(--paper);text-decoration:none;font-weight:600}
+.under{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;color:rgba(22,23,15,.65)}
+.under a{color:var(--hot);font-weight:700;text-decoration:none;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 20px;margin-top:44px;padding:24px 0 28px;border-top:1px solid var(--line)}
+.strip a{font-weight:600;font-size:15px;text-decoration:none}
+.strip a:hover{color:var(--hot)}
+.bd,.bl,.br{padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(64px,8vw,104px)}
+.bd{background:var(--ink);color:var(--paper)}
+.bd+.bd{padding-top:0}
+.bl{background:#ebe8dd}
+.br{background:var(--hot);color:#fff}
+.h2b{font:800 clamp(34px,4.4vw,56px)/1.02 Archivo,system-ui,sans-serif;letter-spacing:-.04em;margin:0;max-width:20ch}
+.pair{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:52px;align-items:center}
+.pair p{margin:18px 0 0;max-width:46ch}
+.bd .pair p,.bd .sub2{color:rgba(244,242,234,.72)}
+.lines2{margin-top:20px;font:500 clamp(19px,1.9vw,23px)/1.4 Archivo,sans-serif}
+.lines2 p{margin:0!important;color:inherit!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:rgba(244,242,234,.6)}
+.shot2{border-radius:14px;overflow:hidden;border:1px solid rgba(244,242,234,.14)}
+.cap2{font-size:13px;color:rgba(244,242,234,.55);margin-top:10px}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:34px}
+.head2 p{max-width:40ch;margin:0;color:rgba(244,242,234,.7)}
+.bl .head2 p{color:rgba(22,23,15,.7)}
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.svc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:170px;padding:26px 60px 22px 26px;background:#25261e;border-radius:16px;text-decoration:none;color:var(--paper)}
+.svc:hover{background:#2f3027}
+.svc h3{font:700 clamp(22px,2.2vw,28px)/1.1 Archivo,sans-serif;letter-spacing:-.02em}
+.svc p{margin:8px 0 0;color:rgba(244,242,234,.7)}
+.svc small{font-size:13px;color:rgba(244,242,234,.5)}
+.svc i{position:absolute;right:22px;top:20px;font-style:normal;font-size:22px}
+.svc.hot{grid-column:1/-1;background:var(--hot)}
+.svc.hot p,.svc.hot small{color:rgba(255,255,255,.85)}
+.svc.pale{grid-column:1/-1;background:#ece9de;color:var(--ink)}
+.svc.pale p,.svc.pale small{color:rgba(22,23,15,.65)}
+.br .pair p{color:rgba(255,255,255,.88)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tchips span{border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.br .go{color:#fff;margin-top:24px}
+.flow{background:#fff;color:var(--ink);border-radius:16px;padding:20px;box-shadow:0 30px 60px rgba(60,10,0,.25)}
+.flow>small{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.flow div{background:#f3f1ea;border-radius:10px;padding:14px 16px;margin-top:8px}
+.flow b{display:block;font-size:16px}
+.flow span{font-size:14px;color:rgba(22,23,15,.65)}
+.flow>p{font-size:12.5px;color:var(--mute);margin:14px 0 0}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.steps4 h3{font:700 22px/1.15 Archivo,sans-serif;color:#ff7a5c;letter-spacing:-.01em}
+.steps4 p{margin:10px 0 0;color:rgba(244,242,234,.7);font-size:15.5px}
+.who{display:flex;gap:14px;align-items:center;margin-top:24px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.who b{display:block}
+.who span{font-size:14px;color:rgba(22,23,15,.65)}
+.card2{background:#fff;border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(22,23,15,.08)}
+.card2 h3{font:800 clamp(24px,2.6vw,32px)/1.08 Archivo,sans-serif;letter-spacing:-.03em}
+.card2 ol{list-style:none;padding:0;margin:20px 0 0}
+.card2 li{padding:16px 0;border-top:1px solid var(--line)}
+.card2 li b{display:block}
+.card2 li span{font-size:15px;color:rgba(22,23,15,.68)}
+.faq2 details{border:0;background:#25261e;border-radius:12px;padding:18px 20px;margin-top:10px;max-width:none}
+.faq2 summary{font:600 17px/1.35 Archivo,sans-serif;color:var(--paper)}
+.faq2 summary::after{color:#ff7a5c}
+.faq2 details p{color:rgba(244,242,234,.72)}
+.talk ol{list-style:none;padding:0;margin:26px 0 0;max-width:40ch}
+.talk li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.talk li em{font-style:normal;font-family:Mono,monospace;font-size:12px;color:var(--hot);padding-top:4px}
+.lform form{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 24px 60px rgba(22,23,15,.08);padding:28px}
+.lform form .s{color:var(--hot)}
+.lform form label{color:var(--mute)}
+.lform form input,.lform form textarea{background:#f6f4ee;border:1px solid var(--line);color:var(--ink);border-radius:10px}
+.lform form button{background:var(--ink);color:var(--paper);border-radius:12px}
+@media (max-width:900px){.hh,.pair{grid-template-columns:1fr;gap:36px}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.steps4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.strip{grid-template-columns:1fr 1fr}.svcs,.steps4{grid-template-columns:1fr}.svc.hot,.svc.pale{grid-column:auto}.tabs button{padding:11px 13px;font-size:14px}.sbar{flex-wrap:wrap}}
 """
 
 GOOGLE_TAG = (
@@ -502,7 +634,8 @@ def page(path, title, description, body, graph, current=None, image="/assets/og.
     url = f"{ORIGIN}{path}"
     nav = "".join(
         f'<a href="{p}"' + (' aria-current="page"' if p == current else "") + f">{n}</a>" for p, n in PAGES_NAV)
-    footer_links = "".join(f'<a href="{p}">{n}</a>' for p, n in FOOTER_NAV) + mail_link()
+    col1 = "".join(f'<a href="{p}">{n}</a>' for p, n in FOOTER_NAV[:6])
+    col2 = "".join(f'<a href="{p}">{n}</a>' for p, n in FOOTER_NAV[6:])
     t, d = text(title), text(description)
     book_cur = ' aria-current="page"' if current == "/contact/" else ""
     return f"""<!doctype html>
@@ -530,14 +663,21 @@ def page(path, title, description, body, graph, current=None, image="/assets/og.
 <body>
 <header><div class="wrap">
 <a class="brand" href="/">Bes<span>automation for small businesses</span></a>
-<nav class="nav">{nav}<a class="book" href="/contact/"{book_cur}>Book a call</a></nav>
+<nav class="nav">{nav}</nav>
+<a class="pill" href="/contact/"{book_cur}>Book a free call <span aria-hidden="true">↗</span></a>
+<details class="menu"><summary>Menu</summary><nav>{nav}<a href="/contact/">Book a free call ↗</a></nav></details>
 </div></header>
 <main class="wrap">
 {body}
 </main>
 <footer><div class="wrap">
-<span>Built by hand · © {date.today().year} Besfort Hyseni</span>
-<nav>{footer_links}</nav>
+<div class="fcols">
+<div class="fabout"><b>Bes</b><p>Automation for small businesses. Based in Leeds, working across the UK.</p>
+<a class="pill" href="/contact/">Book a free call <span aria-hidden="true">↗</span></a></div>
+<nav>{col1}</nav><nav>{col2}</nav>
+</div>
+<div class="fbase"><span>Built by hand · © {date.today().year} Besfort Hyseni</span>{mail_link()}</div>
+<div class="fword" aria-hidden="true">Bes</div>
 </div></footer>
 </body>
 </html>
@@ -765,31 +905,165 @@ def three_block(heading="Three steps. <em>No jargon.</em>", link=True):
     return f'<section><h2 class="big2">{heading}</h2><div class="three">{items}</div>{more}</section>'
 
 
+TAGS = {"emails": "Outlook · Gmail · AI replies", "orders": "Website · Instagram DMs · Phone",
+        "chasing": "Invoices · Reminders · Follow-ups", "data": "Spreadsheets · CRMs · Invoices",
+        "reports": "Dashboards · Weekly summaries", "after-hours": "Auto-replies · Urgent alerts"}
+
+SHOWCASE = [
+    ("Inbox", "abode-email-support", "Abode · AI email inbox", "Customer emails sorted and answered, on Outlook"),
+    ("Orders", "birria-birria", "Birria Birria · order queue", "Website, DMs and walk-ups in one live list"),
+    ("Dashboards", "blood-testing-panel", "Blood test panel · dashboard", "Lab exports turned into a readable view (demo data)"),
+]
+
+HOME_FAQ = [
+    ("Can it work with the tools I already use?", "Yes, that's the default. Outlook or Gmail, Excel or Google Sheets, "
+     "your website and your phone. Nothing to switch, nothing new to learn."),
+    ("Will it reply to customers without me checking?", "Only where you're comfortable. Anything involving money or "
+     "a judgement call waits for your yes, on your phone."),
+]
+
+
 def home():
-    tiles = "".join(f'<a class="tile" href="/what-i-automate/#{p["id"]}"><b>{p["job"]}</b>'
-                    f'<span>{p["after"]}<em>→</em></span></a>' for p in PROCESSES)
-    body = f"""<div class="hero">
-<p class="eyebrow">Automation for small businesses · UK</p>
-<h1 class="big">Scale the business.<br><span class="hl">Let tech run the operations.</span></h1>
-<p class="sub">Emails, bookings, orders, invoices, reports. I automate the slow jobs so you can grow without hiring.</p>
-<div class="btns"><a class="btn" href="/contact/">Book a free 15-min call <span>→</span></a><a class="cta" href="#proof">See it running ↓</a></div>
-<div class="facts"><span>{len(CASES)} systems running for clients</span><span>Price agreed upfront</span><span>Built on your tools</span><span>Leeds · UK-wide</span></div>
+    tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}">{t}</button>'
+                   for i, (t, *_rest) in enumerate(SHOWCASE))
+    imgs = "".join(f'<img src="/assets/screenshots/{CASE[slug]["image"]}" alt="{escape(CASE[slug]["alt"])}" '
+                   f'width="{CASE[slug]["w"]}" height="{CASE[slug]["h"]}"{" class=\"on\"" if i == 0 else " loading=\"lazy\""}>'
+                   for i, (_t, slug, *_r) in enumerate(SHOWCASE))
+    data = json.dumps([{"t": title, "s": sub, "u": f"/work/{slug}/"} for _t, slug, title, sub in SHOWCASE])
+    strip = "".join(f'<a href="/what-i-automate/#{p["id"]}">{p["job"]}</a>' for p in PROCESSES)
+    svcs = []
+    for i, p in enumerate(PROCESSES):
+        cls = " hot" if i == 0 else (" pale" if i == len(PROCESSES) - 1 else "")
+        svcs.append(f'<a class="svc{cls}" href="/what-i-automate/#{p["id"]}"><div><h3>{p["job"]}</h3><p>{p["after"]}.</p></div>'
+                    f'<small>{TAGS[p["id"]]}</small><i aria-hidden="true">↗</i></a>')
+    steps4 = "".join(f"<div><h3>{h}</h3><p>{t}</p></div>" for h, t in STEPS)
+    faqs = HOME_FAQ + HOW_FAQ[:3]
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faqs)
+    b = CASE["birria-birria"]
+    body = f"""<div class="hh">
+<div>
+<h1>Scale the business.<br><span>Let tech run the operations.</span></h1>
+<div class="lines"><p>Built around your business.</p><p>Running on the tools you already use.</p></div>
+<p class="small">Emails, bookings, orders, invoices and reports, automated. So you can grow without hiring.</p>
+<div class="hbtns"><a class="pill lg" href="/contact/">Book a free 15-min call <span aria-hidden="true">↗</span></a>
+<a class="go" href="/work/abode-email-support/">See the latest build <span aria-hidden="true">↗</span></a></div>
+<p class="note">Work directly with Bes. Based in Leeds, working with businesses across the UK.</p>
 </div>
-<section><h2 class="big2">What's taking <em>too long?</em></h2><div class="tiles">{tiles}</div>
-<p class="more">Something else? <a href="/contact/">Tell me about it →</a></p></section>
-<section><h2 class="big2">Works with what you <em>already use.</em></h2>
-<p class="sub">No switching, no new software to learn. I connect to the tools already in your business.</p>
-<div class="tools">{"".join(f"<span>{t}</span>" for t in TOOLS)}</div></section>
-<section id="proof"><h2 class="big2">Already running for <em>real businesses.</em></h2>
+<div data-show>
+<div class="tabs" role="tablist">{tabs}</div>
+<div class="frame"><div class="screen">{imgs}</div>
+<div class="sbar"><div><b data-t></b><small data-s></small></div><div class="ctrl"><button type="button" data-pause>Pause</button><button type="button" data-next>Next ↗</button></div></div>
+<div class="sfoot"><span data-n>1 / {len(SHOWCASE)}</span><a data-u href="/work/">Open case study ↗</a></div></div>
+<div class="under"><span>Simple on the surface. Serious systems underneath.</span><a href="/work/">All case studies</a></div>
+</div>
+</div>
+<nav class="strip" aria-label="What I automate">{strip}</nav>
+
+<section class="bleed bd"><div class="pair">
+<div><h2 class="h2b">Birria Birria.</h2>
+<div class="lines2"><p>A Leeds restaurant.</p><p>One live order queue.</p></div>
+<p>Website orders, Instagram DMs and walk-ups used to arrive in three places at once. Now they land in one prep queue the kitchen can trust on a busy night.</p>
+<div class="chips"><span>Online ordering</span><span>Instagram DMs</span><span>Live prep queue</span><span>End-of-day totals</span></div>
+<div class="hbtns"><a class="pill" href="/work/birria-birria/">Read the case study <span aria-hidden="true">↗</span></a>
+<a class="go" href="{b["live"]}" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a></div></div>
+<div><div class="shot2"><img src="/assets/screenshots/{b["image"]}" alt="{escape(b["alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy"></div>
+<p class="cap2">Real client work · Leeds</p></div>
+</div></section>
+
+<section class="bleed bd">
+<div class="head2"><h2 class="h2b">One job.<br>Or the whole operation.</h2>
+<div><p>You don't need everything at once. Start with the job that eats your week, then connect more when it makes sense.</p>
+<p style="margin-top:14px"><a class="go" href="/what-i-automate/">Find your starting point <span aria-hidden="true">↗</span></a></p></div></div>
+<div class="svcs">{"".join(svcs)}</div>
+</section>
+
+<section class="bleed br"><div class="pair">
+<div><h2 class="h2b">Your tools.<br>Working together.</h2>
+<p>Your inbox, spreadsheets, website and phone already hold everything. I connect them, so work moves on its own instead of waiting for you.</p>
+<div class="tchips">{"".join(f"<span>{t}</span>" for t in TOOLS[:8])}</div>
+<a class="go" href="/how-it-works/">How it works <span aria-hidden="true">↗</span></a></div>
+<div class="flow"><small>An example of a connected job</small>
+<div><b>Enquiry arrives</b><span>From your website, email or Instagram.</span></div>
+<div><b>Details saved</b><span>The customer goes straight into your sheet or CRM.</span></div>
+<div><b>Reply sent</b><span>An instant, personal reply in your tone.</span></div>
+<div><b>Follow-up booked</b><span>A reminder goes out if they don't reply.</span></div>
+<p>Illustrative. Every build is shaped around your own tools.</p></div>
+</div></section>
+
+<section class="bleed bl">
+<div class="head2"><h2 class="h2b">Real systems.<br>Already running.</h2>
+<p>Each one replaced a job someone used to do by hand.</p></div>
 {case_cards(["birria-birria", "abode-email-support", "blood-testing-panel"])}
-<p class="more"><a href="/work/">All case studies →</a></p></section>
-{three_block()}
-{closer()}"""
+<p class="more"><a href="/work/">All case studies →</a></p>
+</section>
+
+<section class="bleed bd">
+<h2 class="h2b">From first call<br>to a system that runs.</h2>
+<div class="steps4">{steps4}</div>
+</section>
+
+<section class="bleed bl"><div class="pair">
+<div><h2 class="h2b">Work directly<br>with Bes.</h2>
+<p>No account managers and no hand-offs. I find the repetitive work in your business, build the system that replaces it, and put a clean screen on the front so you can see it working.</p>
+<div class="who"><img src="/assets/screenshots/portrait.jpg" alt="Besfort Hyseni" width="900" height="900" loading="lazy"><div><b>Besfort Hyseni</b><span>Designs, builds and looks after every system</span></div></div>
+<p><a class="go" href="/about/">More about me <span aria-hidden="true">↗</span></a></p></div>
+<div class="card2"><h3>Your project,<br>clearly set out.</h3><ol>
+<li><b>A written plan and a fixed price</b><span>What gets automated and what it costs, agreed before work starts.</span></li>
+<li><b>A test on your real data</b><span>You see it handle your own emails, orders or sheets before it goes live.</span></li>
+<li><b>A handover you can follow</b><span>How it works, what to watch, and support as you grow.</span></li></ol></div>
+</div></section>
+
+<section class="bleed bd faq2">
+<h2 class="h2b">A few useful answers.</h2>
+<div style="margin-top:30px">{faq}</div>
+</section>
+
+<section class="bleed bl lform" id="book"><div class="pair" style="align-items:start">
+<div class="talk"><h2 class="h2b">Tell me what's<br>taking too long.</h2>
+<ol><li><em>01</em><span>Tell me about the job, in a line or two.</span></li>
+<li><em>02</em><span>We talk it through on a free 15-minute call.</span></li>
+<li><em>03</em><span>You get a plan and a fixed price. No obligation.</span></li></ol>
+<p class="note">I reply within two working days.{(" Or email " + mail_link() + ".") if EMAIL else ""}</p></div>
+<form data-enquiry>
+<div class="t">Book a free 15-minute call</div>
+<div class="s">Tell me a little and I'll reply with times</div>
+<label>Your name<input name="name" type="text" autocomplete="name"></label>
+<label>Business<input name="business" type="text" autocomplete="organization"></label>
+<label>Email or phone *<input name="contact" type="text" required autocomplete="email"></label>
+<label>What's taking too long? *<textarea name="message" rows="3" required></textarea></label>
+<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Send <span>→</span></button>
+<p data-enquiry-status></p>
+</form>
+</div></section>
+<script>
+{{
+const box = document.querySelector('[data-show]'), slides = {data};
+const tabs = [...box.querySelectorAll('[role=tab]')], imgs = [...box.querySelectorAll('.screen img')];
+const q = (s) => box.querySelector(s), pauseBtn = q('[data-pause]');
+let i = 0, timer = null;
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n) {{
+  i = (n + slides.length) % slides.length;
+  imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  q('[data-t]').textContent = slides[i].t; q('[data-s]').textContent = slides[i].s;
+  q('[data-n]').textContent = (i + 1) + ' / ' + slides.length; q('[data-u]').href = slides[i].u;
+}}
+function play() {{ stop(); timer = setInterval(() => show(i + 1), 5000); pauseBtn.textContent = 'Pause'; }}
+function stop() {{ clearInterval(timer); timer = null; pauseBtn.textContent = 'Play'; }}
+tabs.forEach((t, k) => t.addEventListener('click', () => {{ show(k); stop(); }}));
+q('[data-next]').addEventListener('click', () => {{ show(i + 1); if (timer) play(); }});
+pauseBtn.addEventListener('click', () => (timer ? stop() : play()));
+show(0);
+if (still) stop(); else play();
+}}
+</script>"""
     graph = [{"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/", "name": "Bes",
-              "publisher": {"@id": f"{ORIGIN}/#business"}}]
+              "publisher": {"@id": f"{ORIGIN}/#business"}}, faq_ld(faqs)]
     return page("/", "Bes | Automation for Small Businesses in the UK",
                 "Scale the business and let tech run the operations. Emails, bookings, orders, invoices and reports "
-                "automated for UK small businesses. Book a free 15-minute call.", body, graph, current="/")
+                "automated on the tools you already use. Book a free 15-minute call.", body, graph, current="/")
 
 
 def automate_page():
